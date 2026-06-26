@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JYMP 中文口說｜台灣電商與店到店取貨文化</title>
+  <style>
+    :root{
+      --cream:#fbf1d7;
+      --peach:#fad6b5;
+      --pink:#faadac;
+      --lilac:#fcdfe5;
+      --mint:#daf1ee;
+      --aqua:#b6e3e7;
+      --ink:#4a3742;
+      --ink-soft:#6f5c66;
+      --rose:#d76f80;
+      --teal:#3f8f8a;
+      --card:#ffffff;
+      --shadow:0 16px 38px rgba(122,90,104,.14);
+      --shadow-sm:0 6px 16px rgba(122,90,104,.10);
+      --ring:0 0 0 3px rgba(215,111,128,.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;background:linear-gradient(180deg,#ffffff,#fffdf8 40%,#ffffff);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+    a{color:var(--rose)}
+    .wrap{max-width:1080px;margin:auto;position:relative;z-index:1;padding:0 20px}
+    section{padding:44px 0}
+    .section-title{font-size:clamp(22px,4vw,30px);margin:0 0 8px;color:var(--ink);font-weight:900;letter-spacing:-.3px}
+    .eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--rose);background:var(--lilac);padding:6px 12px;border-radius:999px;margin-bottom:12px}
+    .lead{color:var(--ink-soft);max-width:760px;margin:0 0 22px}
+
+    /* HERO */
+    .hero{position:relative;overflow:hidden;padding:52px 0 40px;background:
+      radial-gradient(120% 90% at 88% -10%, var(--aqua) 0%, rgba(182,227,231,0) 55%),
+      radial-gradient(100% 80% at -8% 110%, var(--pink) 0%, rgba(250,173,172,0) 55%),
+      linear-gradient(180deg,var(--cream),#ffffff)}
+    .hero-tag{display:inline-block;padding:7px 14px;border-radius:999px;background:#fff;color:var(--rose);font-weight:800;font-size:13.5px;box-shadow:var(--shadow-sm);margin-bottom:16px}
+    h1{font-size:clamp(28px,6.2vw,56px);line-height:1.08;margin:0 0 14px;font-weight:900;letter-spacing:-1px;color:var(--ink)}
+    h1 .hl{position:relative;white-space:nowrap}
+    h1 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:4px;height:.42em;background:var(--peach);z-index:-1;border-radius:6px}
+    .subtitle{font-size:clamp(15px,2.4vw,20px);max-width:720px;color:var(--ink-soft);margin:0 0 26px}
+    .hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+    .stat{background:var(--card);border:1px solid #f1e6ec;border-radius:20px;padding:18px 16px;box-shadow:var(--shadow-sm)}
+    .stat b{display:block;font-size:clamp(24px,4.4vw,34px);font-weight:900;color:var(--rose);line-height:1.1}
+    .stat span{font-size:12.5px;color:var(--ink-soft);display:block;margin-top:6px}
+    .floaty{position:absolute;border-radius:50%;pointer-events:none;opacity:.5}
+    .floaty.a{width:120px;height:120px;background:var(--mint);right:6%;top:30px}
+    .floaty.b{width:64px;height:64px;background:var(--lilac);right:22%;top:120px}
+
+    /* CARDS */
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--shadow-sm);border:1px solid #f1e6ec;transition:transform .25s ease,box-shadow .25s ease}
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .card .icon{font-size:30px;margin-bottom:8px;display:block}
+    .card h3{margin:0 0 6px;color:var(--ink);font-size:17px}
+    .card p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+    .band{background:linear-gradient(180deg,#ffffff,var(--mint) 60%,#ffffff)}
+    .band-cream{background:linear-gradient(180deg,#ffffff,var(--cream) 60%,#ffffff)}
+    .band-lilac{background:linear-gradient(180deg,#ffffff,var(--lilac) 60%,#ffffff)}
+
+    /* TABS */
+    .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+    .tab{border:1px solid #f0dfe6;border-radius:999px;padding:10px 18px;background:#fff;color:var(--ink-soft);font-weight:800;cursor:pointer;transition:.2s;font-size:14.5px}
+    .tab:hover{background:var(--lilac)}
+    .tab.active{background:var(--rose);color:#fff;border-color:var(--rose)}
+    .tab:focus-visible{outline:none;box-shadow:var(--ring)}
+    .panel{display:none;background:#fff;border-radius:22px;padding:24px;box-shadow:var(--shadow-sm);border-left:8px solid var(--peach)}
+    .panel.active{display:block;animation:fade .35s ease}
+    .panel h3{margin-top:0;color:var(--ink)}
+    .panel p{margin:0;color:var(--ink-soft)}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    /* CHART */
+    .chart-wrap{background:#fff;border-radius:22px;padding:22px 24px;box-shadow:var(--shadow-sm);border:1px solid #f1e6ec;margin-bottom:18px}
+    .chart-wrap h3{margin:0 0 4px;font-size:17px;color:var(--ink)}
+    .chart-note{font-size:12.5px;color:var(--ink-soft);margin:0 0 16px}
+    .bar-row{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;margin:11px 0}
+    .bar-label{font-size:13.5px;font-weight:700;color:var(--ink)}
+    .bar-track{background:#f4eef1;border-radius:999px;height:26px;position:relative;overflow:hidden}
+    .bar-fill{height:100%;width:0;border-radius:999px;transition:width 1.1s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-weight:800;font-size:12.5px;white-space:nowrap}
+    .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .vs-card{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--shadow-sm);border:1px solid #f1e6ec;text-align:center}
+    .vs-card .big{font-size:clamp(26px,5vw,40px);font-weight:900;color:var(--rose);line-height:1}
+    .vs-card .cap{font-size:13px;color:var(--ink-soft);margin-top:6px}
+    .vs-card.jp .big{color:var(--teal)}
+
+    /* TIMELINE */
+    .timeline{display:grid;gap:14px}
+    .step{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:stretch}
+    .yr{font-weight:900;color:#fff;background:linear-gradient(160deg,var(--rose),#e2899a);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 8px;font-size:15px}
+    .step-content{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--shadow-sm);border:1px solid #f1e6ec}
+    .step-content b{color:var(--ink)}
+    .step-content span{color:var(--ink-soft);font-size:14px}
+
+    /* COMPARE TABLE */
+    .compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid #f1e6ec}
+    .compare th,.compare td{padding:13px 14px;border-bottom:1px solid #f4eef1;text-align:left;font-size:14.5px;vertical-align:top}
+    .compare thead th{background:var(--lilac);color:var(--ink);font-weight:900}
+    .compare tbody th{background:#fff;color:var(--rose);font-weight:800;white-space:nowrap}
+    .compare tr:last-child td,.compare tr:last-child th{border-bottom:0}
+    .compare .tw{background:#fff7f2}
+    .callout{margin-top:16px;background:linear-gradient(120deg,var(--cream),var(--peach));border-radius:18px;padding:18px 20px;color:var(--ink);font-size:15px}
+    .callout b{color:var(--rose)}
+
+    /* WORK INSIGHTS */
+    .work{background:#fff;border-radius:22px;padding:24px;box-shadow:var(--shadow);border:1px solid #f1e6ec;border-top:6px solid var(--aqua)}
+    .work .tagline{font-size:14px;color:var(--ink-soft);margin:0 0 18px}
+    .insight{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed #eadfe4}
+    .insight:last-child{border-bottom:0}
+    .insight .ico{width:44px;height:44px;border-radius:14px;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:22px}
+    .insight .ico.p2{background:var(--peach)}.insight .ico.p3{background:var(--lilac)}.insight .ico.p4{background:var(--aqua)}
+    .insight h4{margin:0 0 4px;font-size:15.5px;color:var(--ink)}
+    .insight p{margin:0;font-size:14px;color:var(--ink-soft)}
+    .insight .risk{color:var(--rose);font-weight:800}
+
+    /* FLIP CARDS */
+    .flip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .flip{background:transparent;perspective:1000px;height:150px;cursor:pointer}
+    .flip-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+    .flip.flipped .flip-inner{transform:rotateY(180deg)}
+    .flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow-sm);border:1px solid #f1e6ec}
+    .flip-front{background:linear-gradient(150deg,#fff,var(--mint))}
+    .flip-front .term{font-size:18px;font-weight:900;color:var(--ink)}
+    .flip-front .hint{font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+    .flip-back{background:linear-gradient(150deg,var(--cream),var(--peach));transform:rotateY(180deg);color:var(--ink);font-size:13.5px}
+
+    /* QUIZ */
+    .quiz{background:#fff;border-radius:22px;padding:24px;box-shadow:var(--shadow-sm);border:1px solid #f1e6ec}
+    .q{margin:6px 0 22px}
+    .q:last-child{margin-bottom:0}
+    .q .qt{font-weight:800;color:var(--ink);display:block;margin-bottom:10px}
+    .option{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:14px;border:1px solid #f0dfe6;background:#fff;cursor:pointer;font-size:14.5px;color:var(--ink);transition:.18s}
+    .option:hover{background:var(--lilac)}
+    .option:focus-visible{outline:none;box-shadow:var(--ring)}
+    .option.correct{background:var(--mint);border-color:var(--teal);font-weight:700}
+    .option.wrong{background:#ffe9e6;border-color:var(--pink)}
+    .option:disabled{cursor:default}
+    .answer{font-weight:800;margin-top:10px;color:var(--teal);display:none;font-size:14px}
+    .answer.show{display:block}
+
+    /* DISCUSSION */
+    .discussion{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .question{background:#fff;border-radius:18px;padding:18px;border:1px solid #f1e6ec;box-shadow:var(--shadow-sm)}
+    .question .num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;font-weight:900;align-items:center;justify-content:center;font-size:14px;margin-right:8px}
+    .question p{margin:10px 0 0;color:var(--ink)}
+    .question .say{font-size:12.5px;color:var(--ink-soft);margin-top:8px;background:var(--cream);border-radius:10px;padding:8px 10px}
+
+    /* VOCAB */
+    .vocab{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:var(--shadow-sm);border:1px solid #f1e6ec}
+    .vocab dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:8px 16px}
+    .vocab dt{font-weight:800;color:var(--rose);font-size:14px}
+    .vocab dd{margin:0;font-size:13.5px;color:var(--ink-soft)}
+
+    /* FOOTER */
+    .footer{background:linear-gradient(160deg,var(--lilac),var(--aqua));color:var(--ink);padding:36px 0;margin-top:8px}
+    .footer h2{margin:0 0 10px;color:var(--ink)}
+    .footer p{color:var(--ink);opacity:.92;max-width:760px}
+    .guide-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+    .guide-steps .gs{background:rgba(255,255,255,.7);border-radius:16px;padding:14px}
+    .guide-steps .gs b{display:block;color:var(--rose);font-size:13px;margin-bottom:4px}
+    .sources{font-size:12.5px;background:rgba(255,255,255,.55);border-radius:14px;padding:14px 16px;margin-top:10px;color:var(--ink-soft)}
+    .sources b{color:var(--ink)}
+
+    @media(max-width:860px){
+      .hero-grid,.cards{grid-template-columns:repeat(2,1fr)}
+      .twocol,.discussion,.guide-steps{grid-template-columns:1fr}
+      .flip-grid{grid-template-columns:1fr 1fr}
+      .step{grid-template-columns:1fr}
+      .yr{justify-content:flex-start;padding:8px 14px}
+      .bar-row{grid-template-columns:96px 1fr}
+      .vocab dl{grid-template-columns:1fr}
+      .floaty{display:none}
+    }
+    @media(max-width:480px){
+      .flip-grid{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *{animation:none!important;transition:none!important}
+      .bar-fill{transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <span class="floaty a"></span><span class="floaty b"></span>
+    <div class="wrap">
+      <span class="hero-tag">JYMP 中文口說 ｜ 5 分鐘講解 ＋ 互動討論</span>
+      <h1>台灣電商為什麼離不開<br><span class="hl">「店到店取貨」</span>？</h1>
+      <p class="subtitle">從網購習慣、便利商店密度、平台競爭到生活文化，看懂台灣人下單後為什麼常常不送到家，而是走去超商或智取店拿包裹。也順便看看這對在蝦皮做生意的我們，代表什麼。</p>
+      <div class="hero-grid">
+        <div class="stat"><b data-count="14236" data-suffix=" 家">0</b><span>2025年8月 全台便利商店家數</span></div>
+        <div class="stat"><b data-count="2800" data-prefix="約 " data-suffix=" 家">0</b><span>2026年5月 蝦皮店到店門市</span></div>
+        <div class="stat"><b data-count="82.4" data-decimals="1" data-suffix="%">0</b><span>網購最常用取貨方式：超商取貨</span></div>
+        <div class="stat"><b data-count="65.7" data-decimals="1" data-suffix="%">0</b><span>蝦皮包裹透過店到店取貨比例</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">一句話結論</span>
+      <h2 class="section-title">這不只是物流，是一整套零售生態系</h2>
+      <p class="lead">台灣店到店取貨的成功，是「電商平台 × 便利商店密度 × 消費者生活動線 × 低運費需求」共同形成的零售生態系，而不是單一的快遞服務。</p>
+      <div class="cards">
+        <div class="card"><span class="icon">📱</span><h3>手機下單</h3><p>隨時比價、看社群推薦、快速下單，購物變成日常的一部分。</p></div>
+        <div class="card"><span class="icon">🏪</span><h3>超商密集</h3><p>密度全球頂尖，離家近、離公司近、營業時間長。</p></div>
+        <div class="card"><span class="icon">📦</span><h3>取貨彈性</h3><p>白天不在家也沒關係，下班或假日再去拿，時間自己決定。</p></div>
+        <div class="card"><span class="icon">💰</span><h3>低運費</h3><p>店到店常比宅配便宜，平台容易拿來做免運活動衝買氣。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">背後原因</span>
+      <h2 class="section-title">為什麼台灣人不一定選宅配到家？</h2>
+      <p class="lead">點選下面四個原因，這些就是本週可以和 Hannah、Yuli 一起討論的重點。</p>
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" onclick="showPanel(0,this)">時間自由</button>
+        <button class="tab" type="button" onclick="showPanel(1,this)">取貨安心</button>
+        <button class="tab" type="button" onclick="showPanel(2,this)">運費敏感</button>
+        <button class="tab" type="button" onclick="showPanel(3,this)">生活順路</button>
+      </div>
+      <div class="panel active"><h3>時間自由</h3><p>宅配需要人在家收貨，但上班族白天不一定方便。店到店把「收貨時間」改成消費者自己決定，半夜、清晨都能到智取店拿。</p></div>
+      <div class="panel"><h3>取貨安心</h3><p>包裹放在超商或智取店，有系統通知與取貨期限。對住處沒有管理室的人來說，這是一種安全感，也不怕包裹被偷或淋雨。</p></div>
+      <div class="panel"><h3>運費敏感</h3><p>台灣消費者最在意免運（促銷手段第一名）。店到店成本較低（約45元 vs 超商約65元），容易被平台拿來做免運與補貼。</p></div>
+      <div class="panel"><h3>生活順路</h3><p>台灣人去超商不只買東西，也繳費、取票、寄件、領包裹。取貨被自然放進每天的生活動線裡。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">數據看板</span>
+      <h2 class="section-title">用數字看懂這個習慣</h2>
+      <p class="lead">先看消費者怎麼選，再看台日密度的差距，最後感受蝦皮店到店這幾年的擴張速度。</p>
+
+      <div class="chart-wrap" data-chart="pickup">
+        <h3>網購最常用的取貨方式（可複選）</h3>
+        <p class="chart-note">超商取貨明顯領先，門市取貨與取貨櫃等新方式仍在市場教育期。資料來源：資策會 MIC 消費者調查。</p>
+        <div class="bars"></div>
+      </div>
+
+      <div class="twocol">
+        <div class="vs-card tw">
+          <div class="big" data-count="1659" data-suffix=" 人">0</div>
+          <div class="cap">台灣：平均每 1,659 人就有 1 間便利商店（2025/7）</div>
+        </div>
+        <div class="vs-card jp">
+          <div class="big" data-count="2180" data-suffix=" 人">0</div>
+          <div class="cap">日本：平均每 2,180 人才有 1 間便利商店（2025/7）</div>
+        </div>
+      </div>
+
+      <div class="chart-wrap" data-chart="shopee" style="margin-top:18px">
+        <h3>蝦皮店到店門市數成長</h3>
+        <p class="chart-note">從 2020 年底實體店上線，到 2026 年已逼近 2,800 家，約七成是 24 小時智取店。各來源時間點略有差異，數字為概估。</p>
+        <div class="bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-cream">
+    <div class="wrap">
+      <span class="eyebrow">時間軸</span>
+      <h2 class="section-title">背景與現況：三個階段</h2>
+      <div class="timeline">
+        <div class="step"><div class="yr">階段 1</div><div class="step-content"><b>電商成為日常</b><br><span>消費者從「偶爾網購」變成「日常補貨、比價、追促銷」。2025 年網路銷售約占整體零售 13.9%。</span></div></div>
+        <div class="step"><div class="yr">階段 2</div><div class="step-content"><b>便利商店變成生活物流節點</b><br><span>2025 年 8 月全台達 14,236 家，密度與展店速度都超越日本，超商成為社區生活中心。</span></div></div>
+        <div class="step"><div class="yr">階段 3</div><div class="step-content"><b>平台打速度與成本戰</b><br><span>蝦皮自建店到店繞過超商、省下大量運費，再從隔日到貨（2024）一路推到當日到貨（2025）。</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">台灣 vs 日本</span>
+      <h2 class="section-title">同樣是便利商店王國，取貨習慣卻不一樣</h2>
+      <p class="lead">這是口說最好發揮的對比題：兩國都超方便，但「包裹最後怎麼到手上」的主流選擇完全不同。</p>
+      <table class="compare">
+        <thead><tr><th>比較面向</th><th class="tw">台灣</th><th>日本</th></tr></thead>
+        <tbody>
+          <tr><th>便利商店密度</th><td class="tw">每 1,659 人 1 間</td><td>每 2,180 人 1 間</td></tr>
+          <tr><th>主流取貨方式</th><td class="tw">超商取貨（約 82%）為第一</td><td>自宅對面收貨（約 85%）為第一</td></tr>
+          <tr><th>店舖取貨佔比</th><td class="tw">非常普遍、是日常</td><td>約 29%，相對小眾</td></tr>
+          <tr><th>正在崛起的方式</th><td class="tw">無人智取店、當日到貨</td><td>置配（放門口）、宅配置物櫃 PUDO</td></tr>
+          <tr><th>背後推力</th><td class="tw">低運費、彈性取貨、平台補貼</td><td>司機短缺「2024 問題」、減少再配送</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">💡 <b>一句話帶討論：</b>台灣人習慣「自己走去拿」，日本人習慣「送到家、不在就放門口」。同樣方便，文化路徑卻相反 — 這跟住宅型態、街道密度、物流人力都有關。</div>
+    </div>
+  </section>
+
+  <section class="band-lilac">
+    <div class="wrap">
+      <span class="eyebrow">帶回公司的觀察點</span>
+      <h2 class="section-title">這對在蝦皮做生意的我們代表什麼？</h2>
+      <div class="work">
+        <p class="tagline">我們在蝦皮也有賣場，取貨方式直接影響轉換率與毛利。以下是可以帶回經營戰略組討論的幾個訊號（屬當下觀察，數字會隨檔期變動）。</p>
+        <div class="insight">
+          <div class="ico">⚠️</div>
+          <div><h4>未取率（放鳥率）是隱形殺手</h4><p>選了超商／店到店卻沒去取貨的包裹，會直接吃掉毛利與物流成本。大型促銷檔（如雙11）部分品類未取率可能異常偏高，<span class="risk">值得我們對自家賣場做分品類監測</span>。</p></div>
+        </div>
+        <div class="insight">
+          <div class="ico p2">💰</div>
+          <div><h4>免運是促銷第一名，店到店是好工具</h4><p>免運是最能打動消費者的促銷手段。店到店運費較低，做免運門檻時成本壓力較小，<span class="risk">可評估綁定 LINE 會員的專屬免運券</span>提升回購。</p></div>
+        </div>
+        <div class="insight">
+          <div class="ico p3">⏱️</div>
+          <div><h4>時效是雙面刃</h4><p>店到店便宜但較慢（約 2–3 天），蝦皮才一路推隔日、當日到貨。我們的商品（書籍、玩具、影像製品）若主打禮品或時效需求，<span class="risk">需要在頁面清楚標示到貨天數</span>，降低客訴。</p></div>
+        </div>
+        <div class="insight">
+          <div class="ico p4">🔔</div>
+          <div><h4>取貨通知是高開啟率觸點</h4><p>「包裹到店」通知幾乎人人會點開。對會員擴大收集部門而言，這是把一次性買家導入 LINE 會員、做後續再行銷的好時機。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">名詞翻牌</span>
+      <h2 class="section-title">先暖身：點一下卡片看解釋</h2>
+      <p class="lead">這些詞在討論時很好用，點卡片翻面看白話解釋。</p>
+      <div class="flip-grid">
+        <div class="flip" onclick="flipCard(this)" role="button" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><div class="term">店到店</div><div class="hint">點我看解釋</div></div>
+            <div class="flip-face flip-back">下單後把商品寄到指定門市，自己去取貨的方式，運費通常比宅配低。</div>
+          </div>
+        </div>
+        <div class="flip" onclick="flipCard(this)" role="button" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><div class="term">智取店</div><div class="hint">點我看解釋</div></div>
+            <div class="flip-face flip-back">蝦皮的無人取貨店，24 小時自助操作、自助繳費，輸入手機就能取件。</div>
+          </div>
+        </div>
+        <div class="flip" onclick="flipCard(this)" role="button" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><div class="term">未取率</div><div class="hint">點我看解釋</div></div>
+            <div class="flip-face flip-back">又叫「放鳥率」。指消費者下單選了取貨卻沒去拿的比例，會造成賣家損失。</div>
+          </div>
+        </div>
+        <div class="flip" onclick="flipCard(this)" role="button" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><div class="term">宅配</div><div class="hint">點我看解釋</div></div>
+            <div class="flip-face flip-back">由物流司機直接送到家門口或交到本人手上的配送方式。</div>
+          </div>
+        </div>
+        <div class="flip" onclick="flipCard(this)" role="button" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><div class="term">置配（置き配）</div><div class="hint">點我看解釋</div></div>
+            <div class="flip-face flip-back">日本流行的方式：不在家時請司機把包裹放在門口或指定位置，不需簽收。</div>
+          </div>
+        </div>
+        <div class="flip" onclick="flipCard(this)" role="button" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><div class="term">最後一哩</div><div class="hint">點我看解釋</div></div>
+            <div class="flip-face flip-back">物流的最後一段：把包裹從物流中心送到消費者手上，成本與體驗的關鍵。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">互動小測驗</span>
+      <h2 class="section-title">確認大家都聽懂了</h2>
+      <div class="quiz">
+        <div class="q">
+          <span class="qt">Q1. 台灣人選擇店到店取貨的主要原因之一是什麼？</span>
+          <button class="option" type="button" onclick="check(this,false)">因為宅配完全不存在</button>
+          <button class="option" type="button" onclick="check(this,true)">因為取貨時間比較彈性</button>
+          <button class="option" type="button" onclick="check(this,false)">因為超商不能付款</button>
+          <div class="answer">✅ 答案：取貨時間比較彈性，可以自己決定何時去拿。</div>
+        </div>
+        <div class="q">
+          <span class="qt">Q2. 超商在台灣電商中扮演什麼角色？</span>
+          <button class="option" type="button" onclick="check(this,true)">生活型物流節點</button>
+          <button class="option" type="button" onclick="check(this,false)">只賣飲料的地方</button>
+          <button class="option" type="button" onclick="check(this,false)">只提供內用座位</button>
+          <div class="answer">✅ 答案：生活型物流節點，取貨、寄件、繳費都在這裡完成。</div>
+        </div>
+        <div class="q">
+          <span class="qt">Q3. 和台灣比，日本網購最主流的取貨方式是什麼？</span>
+          <button class="option" type="button" onclick="check(this,true)">送到家（自宅對面收貨）</button>
+          <button class="option" type="button" onclick="check(this,false)">一定要去超商取貨</button>
+          <button class="option" type="button" onclick="check(this,false)">只能用智取店</button>
+          <div class="answer">✅ 答案：日本仍以送到家為主，近年「置配」放門口也快速成長。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">中文口說討論題</span>
+      <h2 class="section-title">輪到 Hannah 和 Yuli 開口</h2>
+      <div class="discussion">
+        <div class="question"><span class="num">1</span><b>取貨經驗</b><p>妳在台灣有用過超商或智取店取貨嗎？請分享一次經驗。</p><div class="say">可用句型：我上次在…取貨，因為…，覺得…</div></div>
+        <div class="question"><span class="num">2</span><b>方不方便</b><p>妳覺得超商取貨方便嗎？為什麼？有沒有遇過不方便的時候？</p><div class="say">可用句型：我覺得…，最方便的是…，但是…</div></div>
+        <div class="question"><span class="num">3</span><b>台日比較</b><p>日本也有類似的服務嗎？和台灣哪裡不同？妳比較喜歡哪一種？</p><div class="say">可用句型：在日本，大家比較習慣…，因為…</div></div>
+        <div class="question"><span class="num">4</span><b>想像未來</b><p>如果未來不用去超商取貨，妳希望包裹怎麼送到？</p><div class="say">可用句型：如果可以的話，我希望…，這樣就能…</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-cream">
+    <div class="wrap">
+      <span class="eyebrow">詞彙小幫手</span>
+      <h2 class="section-title">講解時可能用到的詞</h2>
+      <div class="vocab">
+        <dl>
+          <dt>店到店</dt><dd>把商品寄到指定門市、自己去取貨的配送方式。</dd>
+          <dt>智取店</dt><dd>無人、24 小時、自助繳費取件的取貨店。</dd>
+          <dt>未取率／放鳥率</dt><dd>下單選取貨卻沒去拿的比例，會造成賣家損失。</dd>
+          <dt>免運門檻</dt><dd>消費金額達到一定數字就免運費的設定。</dd>
+          <dt>OMO</dt><dd>線上與線下整合經營（Online-Merge-Offline）。</dd>
+          <dt>最後一哩</dt><dd>包裹送達消費者手上的最後一段物流。</dd>
+          <dt>置配（置き配）</dt><dd>日本常見：不在家時把包裹放門口，不需簽收。</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <h2>5 分鐘講解建議</h2>
+      <p>先問她們「妳們在台灣有沒有去超商或智取店拿過包裹？」開場，再用三個關鍵字串起來，最後帶到台日比較，讓她們各自發表想法。</p>
+      <div class="guide-steps">
+        <div class="gs"><b>STEP 1 ｜ 暖身</b>用名詞翻牌帶過店到店、智取店、宅配三個詞。</div>
+        <div class="gs"><b>STEP 2 ｜ 三關鍵字</b>密度、彈性、低運費，各舉一個生活例子。</div>
+        <div class="gs"><b>STEP 3 ｜ 開口</b>用台日比較與討論題，請她們輪流分享。</div>
+      </div>
+      <div class="sources">
+        <b>資料來源：</b><br>
+        經濟部統計處（2025）：便利商店 14,236 家、密度每 1,659 人 1 間；日本每 2,180 人 1 間。<br>
+        資策會 MIC：網購取貨方式偏好調查（超商取貨居首）。<br>
+        數位時代、CashFeel、業界報導：蝦皮店到店門市數、智取店、運費與時效資訊。<br>
+        MMD 研究所、ECのミカタ、ナスタ：日本 EC 取貨方式與置配利用率調查。<br>
+        經濟日報 / TeSA：2025 年台灣電商占整體零售比重約 13.9%。
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== 關鍵資料變數（宣告於 DOMContentLoaded 之前）=====
+    const PICKUP_DATA = [
+      { label: '超商取貨', value: 82.4, color: 'var(--rose)' },
+      { label: '宅配到家', value: 79.6, color: 'var(--teal)' },
+      { label: '門市取貨', value: 3.2, color: 'var(--peach)' },
+      { label: '智能取貨櫃', value: 0.5, color: 'var(--aqua)' }
+    ];
+    const SHOPEE_DATA = [
+      { label: '2020 上線', value: 5, display: '示範店' },
+      { label: '2024', value: 36, display: '約 1,000 家' },
+      { label: '2025', value: 71, display: '逾 2,000 家' },
+      { label: '2026', value: 100, display: '約 2,800 家' }
+    ];
+    const SHOPEE_MAX = 2800;
+
+    // ===== 渲染函式 =====
+    function renderBars(wrap, items, opts) {
+      const host = wrap.querySelector('.bars');
+      if (!host) return;
+      const settings = opts || {};
+      const maxVal = settings.max || 100;
+      host.innerHTML = '';
+      items.forEach(function (it) {
+        const pct = Math.max(2, (it.value / maxVal) * 100);
+        const text = it.display ? it.display : (it.value + '%');
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML =
+          '<div class="bar-label">' + it.label + '</div>' +
+          '<div class="bar-track"><div class="bar-fill" data-w="' + pct + '" ' +
+          'style="background:' + it.color + '">' + text + '</div></div>';
+        host.appendChild(row);
+      });
+    }
+
+    function animateBars(wrap) {
+      wrap.querySelectorAll('.bar-fill').forEach(function (f) {
+        f.style.width = f.getAttribute('data-w') + '%';
+      });
+    }
+
+    function animateCount(el) {
+      const target = parseFloat(el.getAttribute('data-count'));
+      const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      const prefix = el.getAttribute('data-prefix') || '';
+      const suffix = el.getAttribute('data-suffix') || '';
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = target * eased;
+        const shown = decimals > 0
+          ? val.toFixed(decimals)
+          : Math.round(val).toLocaleString('en-US');
+        el.textContent = prefix + shown + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+        else {
+          const finalVal = decimals > 0 ? target.toFixed(decimals) : Math.round(target).toLocaleString('en-US');
+          el.textContent = prefix + finalVal + suffix;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // ===== 互動函式（供 onclick 呼叫，需為全域）=====
+    function showPanel(i, btn) {
+      const tabs = document.querySelectorAll('.tab');
+      const panels = document.querySelectorAll('.panel');
+      tabs.forEach(function (t, idx) { t.classList.toggle('active', idx === i); });
+      panels.forEach(function (p, idx) { p.classList.toggle('active', idx === i); });
+      if (btn) btn.blur();
+    }
+
+    function check(btn, ok) {
+      const q = btn.closest('.q');
+      q.querySelectorAll('.option').forEach(function (o) {
+        o.classList.remove('correct', 'wrong');
+        o.disabled = true;
+      });
+      btn.classList.add(ok ? 'correct' : 'wrong');
+      if (!ok) {
+        q.querySelectorAll('.option').forEach(function (o) {
+          if (o.getAttribute('onclick') && o.getAttribute('onclick').indexOf('true') !== -1) {
+            o.classList.add('correct');
+          }
+        });
+      }
+      const ans = q.querySelector('.answer');
+      if (ans) ans.classList.add('show');
+    }
+
+    function flipCard(el) {
+      el.classList.toggle('flipped');
+    }
+
+    // ===== 啟動 =====
+    document.addEventListener('DOMContentLoaded', function () {
+      const pickupWrap = document.querySelector('[data-chart="pickup"]');
+      const shopeeWrap = document.querySelector('[data-chart="shopee"]');
+      if (pickupWrap) renderBars(pickupWrap, PICKUP_DATA, { max: 100 });
+      if (shopeeWrap) renderBars(shopeeWrap, SHOPEE_DATA, { max: 100 });
+
+      // 鍵盤可操作翻牌卡
+      document.querySelectorAll('.flip').forEach(function (card) {
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flipCard(card);
+          }
+        });
+      });
+
+      // 進入視窗才播放動畫
+      const seen = new WeakSet();
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting || seen.has(entry.target)) return;
+          seen.add(entry.target);
+          const t = entry.target;
+          if (t.hasAttribute('data-count')) animateCount(t);
+          if (t.classList.contains('chart-wrap')) animateBars(t);
+        });
+      }, { threshold: 0.4 });
+
+      document.querySelectorAll('[data-count]').forEach(function (el) { io.observe(el); });
+      document.querySelectorAll('.chart-wrap').forEach(function (el) { io.observe(el); });
+    });
+  </script>
+</body>
+</html>
